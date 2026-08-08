@@ -1,0 +1,21 @@
+cmake_minimum_required(VERSION 3.22.1)
+project("jarvis_native")
+
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+set(GGML_NATIVE OFF CACHE BOOL "" FORCE)
+set(GGML_OPENMP OFF CACHE BOOL "" FORCE)
+set(GGML_CUDA OFF CACHE BOOL "" FORCE)
+set(GGML_METAL OFF CACHE BOOL "" FORCE)
+set(GGML_VULKAN OFF CACHE BOOL "" FORCE)
+set(LLAMA_BUILD_TESTS OFF CACHE BOOL "" FORCE)
+set(LLAMA_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
+set(LLAMA_BUILD_SERVER OFF CACHE BOOL "" FORCE)
+set(LLAMA_CURL OFF CACHE BOOL "" FORCE)
+add_subdirectory(llama.cpp EXCLUDE_FROM_ALL)
+
+add_library(jarvis_native SHARED jarvis_native.cpp)
+target_include_directories(jarvis_native PRIVATE llama.cpp/include)
+find_library(log-lib log)
+target_link_libraries(jarvis_native PRIVATE llama ${log-lib})

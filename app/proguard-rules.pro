@@ -1,0 +1,3 @@
+-keep class com.jarvis.app.ai.LocalAIProvider { *; }
+-keep class com.jarvis.app.ai.LocalAIProvider$TokenCallback { *; }
+-keepclasseswithmembers,includedescriptorclasses class * { native <methods>; }
